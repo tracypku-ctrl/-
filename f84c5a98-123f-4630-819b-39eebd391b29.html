@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29 -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麦伴智能 — 让 AI 真正为业务工作</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--bg);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        nav .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav .logo span {
+            color: var(--text);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 2rem 80px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+            text-align: center;
+        }
+
+        .hero .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 640px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero .cta {
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header .num {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Pain Points - Simplified */
+        .pain-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .pain-list ul {
+            list-style: none;
+        }
+
+        .pain-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text);
+            font-size: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pain-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pain-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .focus-quote {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem 2rem;
+            border-radius: 0 12px 12px 0;
+            margin-top: 2rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services */
+        .services {
+            background: var(--bg-alt);
+        }
+
+        .service-flow {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .service-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .service-box h3 {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-box ul {
+            list-style: none;
+        }
+
+        .service-box li {
+            padding: 0.5rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .service-box li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .service-quote {
+            background: white;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem 2rem;
+            border-radius: 0 12px 12px 0;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Value - Simplified */
+        .value-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .value-list ul {
+            list-style: none;
+        }
+
+        .value-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text);
+            font-size: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .value-list li:last-child {
+            border-bottom: none;
+        }
+
+        .value-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .value-list li strong {
+            color: var(--primary);
+        }
+
+        /* Scenarios - Simplified */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .scenario-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.2s;
+        }
+
+        .scenario-card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .scenario-card .tag {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scenario-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .scenario-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Cases */
+        .case {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .case-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .case-badge {
+            background: var(--success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .case-body {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-col h4 {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .case-col p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .case-results {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .case-quote {
+            background: var(--bg-alt);
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-style: italic;
+            color: var(--text-light);
+            border-left: 3px solid var(--primary);
+        }
+
+        .case-quote strong {
+            color: var(--text);
+            font-style: normal;
+        }
+
+        .highlight-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Pricing */
+        .pricing {
+            background: var(--bg-alt);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.02);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.02) translateY(-4px);
+        }
+
+        .pricing-card .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .pricing-card .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .team-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card .role {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .team-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 60px 2rem 40px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        footer .brand {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .service-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+                text-align: center;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 1.5rem;
+            }
+        }
+    </style>
+<!--<base target="_blank">--><base href="." target="_blank">
+</head>
+<body>
+
+<nav>
+    <div class="container">
+        <div class="logo">麦伴<span>智能</span></div>
+        <ul>
+            <li><a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#pain">痛点</a></li>
+            <li><a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#service">服务</a></li>
+            <li><a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#value">价值</a></li>
+            <li><a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#scenario">场景</a></li>
+            <li><a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#case">案例</a></li>
+            <li><a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#pricing">合作</a></li>
+            <li><a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#team">团队</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="tag">AI 落地咨询与实施服务</div>
+        <h1>麦伴智能<br><span class="highlight">让 AI 真正为业务工作</span></h1>
+        <p>我们帮助企业、团队与知识型个人 IP，把知识资产、业务流程和服务经验，转化为可使用、可交付、持续迭代的 AI 智能体系统，产生看得见的业务价值。</p>
+        <div class="cta">
+            <a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#pricing" class="btn btn-primary">开始合作</a>
+            <a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#case" class="btn btn-secondary">查看案例</a>
+        </div>
+    </div>
+</section>
+
+<section id="pain">
+    <div class="container">
+        <div class="section-header">
+            <div class="num">01 / 企业痛点</div>
+            <h2>你可能正在面临的挑战</h2>
+        </div>
+        <div class="pain-list">
+            <ul>
+                <li>重复性工作消耗大量人力，核心团队精力被低价值事务长期拖住</li>
+                <li>多年积累的知识、话术和流程沉睡在文档里，难以真正被调用</li>
+                <li>想用 AI 降本提效，但不知道从哪个业务场景切入，担心踩坑</li>
+                <li>买了各种 AI 工具，落地后发现只是"会聊天的机器人"，无法产生真实业务价值</li>
+                <li>有流量或客户，但缺少低价体验产品承接，难以规模化</li>
+            </ul>
+        </div>
+        <div class="focus-quote">
+            我们专注于一件事：帮助你把 AI 真正用起来，落在具体业务场景里，产生看得见的价值。
+        </div>
+    </div>
+</section>
+
+<section id="service" class="services">
+    <div class="container">
+        <div class="section-header">
+            <div class="num">02 / 服务内容</div>
+            <h2>我们做什么</h2>
+        </div>
+        <div class="service-flow">
+            <div class="service-box">
+                <h3>你的已有资产</h3>
+                <ul>
+                    <li>内部知识文档与专家经验</li>
+                    <li>客户服务话术与 SOP 流程</li>
+                    <li>销售逻辑与成交方法论</li>
+                    <li>行业案例库与高频问题库</li>
+                    <li>品牌语气与服务风格</li>
+                    <li>课程内容、咨询话术、服务流程</li>
+                </ul>
+            </div>
+            <div class="arrow">→</div>
+            <div class="service-box">
+                <h3>AI 智能体能力</h3>
+                <ul>
+                    <li>客户咨询承接与需求自动分层</li>
+                    <li>销售线索筛选与前置沟通</li>
+                    <li>内部知识查询与员工培训辅助</li>
+                    <li>业务流程自动化执行</li>
+                    <li>7×24 小时在线服务保障</li>
+                    <li>用户答疑、课程陪伴、专家分身</li>
+                </ul>
+            </div>
+        </div>
+        <div class="service-quote">
+            与通用 AI 工具不同，我们深度定制——<strong>注入专属知识库、工作流与品牌话术</strong>，构建真正懂你业务的 AI 系统，而非开箱即用的通用助手。
+        </div>
+    </div>
+</section>
+
+<section id="value">
+    <div class="container">
+        <div class="section-header">
+            <div class="num">03 / 落地价值</div>
+            <h2>AI 能为你带来什么</h2>
+        </div>
+        <div class="value-list">
+            <ul>
+                <li><strong>降低人力成本</strong> — 将重复性、标准化的工作交给 AI 执行，释放团队产能</li>
+                <li><strong>提升服务效率</strong> — 7×24 小时响应，无情绪波动，服务输出一致性更高</li>
+                <li><strong>沉淀知识资产</strong> — 经验、案例与方法论系统化整理，不再因人员流动而流失</li>
+                <li><strong>优化销售转化</strong> — AI 前置收集需求、判断意向、推荐产品，提升整体转化率</li>
+                <li><strong>打造数字分身</strong> — 具备业务知识储备与品牌风格的"数字员工"，成本更低，随时在线</li>
+                <li><strong>决策更及时一致</strong> — 支持人机协作（Human in the Loop），关键节点更快更一致</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="scenario" class="scenarios">
+    <div class="container">
+        <div class="section-header">
+            <div class="num">04 / 应用场景</div>
+            <h2>典型业务场景</h2>
+        </div>
+        <div class="scenario-grid">
+            <div class="scenario-card">
+                <div class="tag">专业服务</div>
+                <h3>专家 / 顾问分身智能体</h3>
+                <p>适合咨询、教育、医疗、心理等专业服务机构或个人 IP，实现初步诊断、基础答疑、用户陪伴与高客单前置筛选。</p>
+            </div>
+            <div class="scenario-card">
+                <div class="tag">销售增长</div>
+                <h3>客服与销售转化助手</h3>
+                <p>适合高客单服务、私域运营、企业级销售团队，自动承接询盘、收集需求、推荐产品、引导转化路径。</p>
+            </div>
+            <div class="scenario-card">
+                <div class="tag">内部提效</div>
+                <h3>企业内部知识库助手</h3>
+                <p>适合知识密集型企业、科研团队、课程社群，实现流程查询、新员工培训、跨部门知识共享与沉淀。</p>
+            </div>
+            <div class="scenario-card">
+                <div class="tag">规模化</div>
+                <h3>垂直行业 / 科研定制智能体</h3>
+                <p>适合拥有标准化流程的垂直行业企业、高校实验室，封装核心判断逻辑，批量复制专家能力。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="case">
+    <div class="container">
+        <div class="section-header">
+            <div class="num">05 / 真实案例</div>
+            <h2>已落地项目</h2>
+        </div>
+
+        <div class="case">
+            <div class="case-header">
+                <h3>案例一｜亲子教育咨询 AI 分身</h3>
+                <span class="case-badge">✓ 已上线运营</span>
+            </div>
+            <div class="case-body">
+                <div class="case-col">
+                    <h4>客户背景</h4>
+                    <p>亲子心理咨询领域知名博主，拥有稳定私域用户群体和付费学员，原有变现方式以测评解读、知识课程和一对一咨询为主。</p>
+                </div>
+                <div class="case-col">
+                    <h4>核心痛点</h4>
+                    <p>养育问题、测评解读、教材咨询等需求高频且重复，长期依赖人工回复，服务压力大；大量"轻咨询"用户无法及时承接。</p>
+                </div>
+                <div class="case-col">
+                    <h4>解决方案</h4>
+                    <p>整合多年咨询经验、测评体系、教材内容、FAQ、误解地图与资源推荐库，搭建专家 IP 的 AI 智能分身，配置多 agent 协作。</p>
+                </div>
+            </div>
+            <div class="case-results">
+                <span class="result-tag">🚀 大幅降低人工回复压力</span>
+                <span class="result-tag">💰 新增低价体验产品线</span>
+                <span class="result-tag">⭐ 提升 IP 品牌差异化感知</span>
+                <span class="result-tag highlight-num">💵 上线两月累计交易额约 30 万元</span>
+            </div>
+            <div class="case-quote">
+                <strong>用户评价：</strong>"现在给的方案都好赞啊，尤其每个追问都很精准的踩重家长想要的。"<br>
+                <strong>客户反馈：</strong>"我们的 AI 在逻辑性、条理性和个性化上，已经超过 90% 的家庭教育老师。"
+            </div>
+        </div>
+
+        <div class="case">
+            <div class="case-header">
+                <h3>案例二｜科研知识管理智能体</h3>
+                <span class="case-badge" style="background: var(--primary);">✓ 框架已落地</span>
+            </div>
+            <div class="case-body">
+                <div class="case-col">
+                    <h4>客户背景</h4>
+                    <p>面向科研人员及科研组织，覆盖课题创新、文献调研、实验设计、数据分析、图表制作和论文写作发表等科研全流程。</p>
+                </div>
+                <div class="case-col">
+                    <h4>核心痛点</h4>
+                    <p>科研工具与专业数据分散，使用门槛高；文献整理、代码调试、图表制作和论文修改等重复工作，占用大量创新时间。</p>
+                </div>
+                <div class="case-col">
+                    <h4>解决方案</h4>
+                    <p>搭建云端科研智能体，整合 10+ 科研工具、专业数据与 Agent 执行能力，实现文献检索、科研问答、数据分析、代码执行、图表生成及写作辅助的一体化支持。</p>
+                </div>
+            </div>
+            <div class="case-results">
+                <span class="result-tag">📚 覆盖科研全流程六大阶段</span>
+                <span class="result-tag">🔧 10+ 科研工具集成</span>
+                <span class="result-tag">☁️ 云端科研智能体</span>
+                <span class="result-tag">🤖 强力 Agent 引擎</span>
+            </div>
+            <div class="case-quote">
+                <strong>适合参考：</strong>高校实验室、科研机构、医院研究团队、企业研发部门及科研服务机构；尤其适合拥有专业数据、复杂研究流程和大量重复性科研任务的知识密集型组织。
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="pricing">
+    <div class="container">
+        <div class="section-header">
+            <div class="num">06 / 合作方式</div>
+            <h2>如何开始合作</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>入门了解</h3>
+                <div class="price">AI 业务诊断咨询</div>
+                <p>梳理当前业务模式、用户结构与 AI 适配场景，明确最值得优先落地的切入点，避免踩坑。适合想先了解再决策的客户。</p>
+                <a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#contact" class="btn btn-secondary">按小时计费</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="badge">▶ 推荐起步</div>
+                <h3>轻量级场景试点</h3>
+                <div class="price">欢迎联系洽谈</div>
+                <p>选定一个具体场景，快速搭建可体验、可验证的 AI 智能体原型，低成本验证价值后再全面推进。适合想先验证再扩展的客户。</p>
+                <a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#contact" class="btn btn-primary">立即咨询</a>
+            </div>
+            <div class="pricing-card">
+                <h3>完整交付</h3>
+                <div class="price">深度定制交付</div>
+                <p>全流程服务：业务诊断 → 方案设计 → 知识整理 → 系统搭建 → 测试优化 → 上线部署 → 持续迭代维护。适合有明确需求的客户。</p>
+                <a href="blob:https://www.kimi.com/f84c5a98-123f-4630-819b-39eebd391b29#contact" class="btn btn-secondary">根据需求定制报价</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="team">
+    <div class="container">
+        <div class="section-header">
+            <div class="num">07 / 关于我们</div>
+            <h2>团队介绍</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <h3>黄颂</h3>
+                <div class="role">技术与业务负责人</div>
+                <div class="team-tags">
+                    <span class="team-tag">北京大学计算机系硕士</span>
+                    <span class="team-tag">前微软亚洲研究院 MSRA</span>
+                    <span class="team-tag">20 年 AI 实战经验</span>
+                </div>
+                <p>互联网连续创业者，在大数据及人工智能应用研究与行业落地方面拥有 20 年实战经验。曾任职微软亚洲研究院（MSRA），深耕广告变现、数据挖掘与大规模分布式系统研究。参与爱帮网（垂直搜索）、美丽说（时尚电商）、云脑科技（AI 企业服务）、微叭短视频等多个明星互联网项目。后专注医疗健康领域，曾任奥智林创新药生物科技公司 CEO，现为麦伴科研 / MaltSci 联合创始人。核心能力覆盖搜索 / 广告 / 推荐算法、NLP、分布式系统、商业智能、视频理解与生成、计算化学/计算生物学等领域。</p>
+            </div>
+            <div class="team-card">
+                <h3>Tracy</h3>
+                <div class="role">运营与客户负责人</div>
+                <div class="team-tags">
+                    <span class="team-tag">北京大学本科</span>
+                    <span class="team-tag">香港科技大学硕士</span>
+                    <span class="team-tag">前字节 / 美团 / 腾讯</span>
+                </div>
+                <p>前字节跳动 / 美团 / 腾讯高级运营专家。长期深耕服务型业务、个人 IP、内容增长与商业化转化，熟悉用户需求 → 产品设计 → 私域运营 → 服务交付的完整链路。在 AI 智能体项目中主要负责客户业务诊断、需求访谈、场景设计与解决方案梳理，帮助客户找到 AI 落地的最优切入点。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="container">
+        <h2>欢迎联系我们</h2>
+        <p>探讨适合你的 AI 落地方案</p>
+        <div class="brand">麦伴智能</div>
+    </div>
+</footer>
+
+
+</body></html>
